@@ -1,0 +1,20 @@
+
+version: "3.8"
+services:
+  email-reminder:
+    build: .
+    container_name: email-reminder
+    restart: unless-stopped
+    environment:
+      SMTP_HOST: ${SMTP_HOST}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER}
+      SMTP_PASS: ${SMTP_PASS}
+      SMTP_FROM: ${SMTP_FROM:-no-reply@example.com}
+      SMTP_TO: ${SMTP_TO}
+      SMTP_USE_TLS: ${SMTP_USE_TLS:-true}
+      SMTP_USE_SSL: ${SMTP_USE_SSL:-false}
+      SMTP_TLS_INSECURE: ${SMTP_TLS_INSECURE:-false}
+      SMTP_TLS_MIN_VERSION: ${SMTP_TLS_MIN_VERSION:-TLSV1_2}
+      TZ: ${TZ:-Africa/Addis_Ababa}
+      SCHEDULE_HOUR: ${SCHEDULE_HOUR:-9}
